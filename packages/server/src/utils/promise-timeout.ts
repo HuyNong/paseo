@@ -16,8 +16,10 @@ export function withTimeout<T>(
       ? { promise: promiseOrOptions as Promise<T>, timeoutMs, message }
       : resolveTimeoutOptions(promiseOrOptions as TimeoutOptions<T>);
 
-  if (typeof options.timeoutMs !== "number" || !options.message) {
-    return Promise.reject(new Error("Timeout duration and message are required"));
+  if (!Number.isFinite(options.timeoutMs) || options.timeoutMs <= 0 || !options.message) {
+    return Promise.reject(
+      new Error("A positive finite timeout duration and message are required"),
+    );
   }
 
   let timeout: ReturnType<typeof setTimeout> | undefined;
